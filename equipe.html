@@ -92,7 +92,44 @@
   font-size: 1.02rem;
   max-width: 50ch;
 }
-/* Roster: name + role rows (concert-programme style, no photo tiles) */
+/* Portrait grid: teachers and operations. Square crops, all from the same studio set */
+.team-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(2rem, 3.4vw, 3rem) clamp(1rem, 1.8vw, 1.5rem);
+}
+.team-card figure {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  background: #1d1a20;
+}
+.team-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.team-card:hover img { transform: scale(1.035); }
+.team-card h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+.team-card .team-role { letter-spacing: 0.1em; line-height: 1.45; }
+.team-card .ex-aluno-badge { margin: 0.55rem 0 0; }
+.portrait-credit {
+  margin-top: 2.6rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+/* Roster: name + role rows (concert-programme style), used for the board */
 .roster {
   list-style: none;
   display: grid;
@@ -127,10 +164,17 @@
   color: var(--text-dim);
   text-align: right;
 }
+@media (max-width: 1024px) {
+  .team-grid { grid-template-columns: repeat(4, 1fr); }
+}
 @media (max-width: 820px) {
+  .team-grid { grid-template-columns: repeat(3, 1fr); }
   .lead-grid { grid-template-columns: 1fr; gap: 3rem; }
   .roster { grid-template-columns: 1fr; }
   .roster-role { text-align: left; }
+}
+@media (max-width: 560px) {
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 <!-- Google tag (gtag.js) -->
@@ -198,8 +242,7 @@
   <div class="lead-grid">
     <article class="lead-card reveal">
       <figure>
-        <img src="img/26-tom-ashe-bem-homenagem.jpg" alt="Tom Ashe com a Medalha do Império Britânico" style="object-position: center 42%" loading="lazy" decoding="async" width="1066" height="1600">
-        <figcaption class="photo-cap">Tom Ashe</figcaption>
+        <img src="img/equipe/tom-ashe.jpg" alt="Retrato de Tom Ashe com o trompete" loading="lazy" decoding="async" width="1200" height="900">
       </figure>
       <h3>Tom Ashe</h3>
       <span class="team-role">
@@ -213,8 +256,7 @@
     </article>
     <article class="lead-card reveal">
       <figure>
-        <img src="img/19-wesley-regente.jpg" alt="Wesley de Araújo regendo a banda" loading="lazy" decoding="async" width="1280" height="854">
-        <figcaption class="photo-cap">Wesley de Araújo</figcaption>
+        <img src="img/equipe/wesley-de-araujo.jpg" alt="Retrato de Wesley de Araújo com a batuta" loading="lazy" decoding="async" width="1200" height="900">
       </figure>
       <h3>Wesley de Araújo</h3>
       <span class="team-role">
@@ -236,30 +278,103 @@
     <div class="section-titles">
       <h2><span class="lang-pt">Professores</span><span class="lang-en">Teachers</span><span class="lang-de">Lehrkräfte</span></h2>
       <p>
-        <span class="lang-pt">Músicos profissionais que ensinam sopros, percussão e teoria musical, com o apoio de um luthier e de um intérprete de Libras no dia a dia das aulas. Quatro deles começaram como alunos do projeto.</span>
-        <span class="lang-en">Professional musicians teaching brass, percussion and music theory, supported day to day by a luthier and a Brazilian Sign Language interpreter. Four of them began as students of the project.</span><span class="lang-de">Professionelle Musikerinnen und Musiker, die Blasinstrumente, Percussion und Musiktheorie unterrichten, im Unterrichtsalltag unterstützt von einem Instrumentenbauer und einem Gebärdensprachdolmetscher. Vier von ihnen haben als Schüler des Projekts angefangen.</span>
+        <span class="lang-pt">Músicos profissionais que ensinam sopros, percussão e teoria musical, com o apoio de um luthier e de um intérprete de Libras no dia a dia das aulas. Cinco deles começaram como alunos do projeto.</span>
+        <span class="lang-en">Professional musicians teaching brass, percussion and music theory, supported day to day by a luthier and a Brazilian Sign Language interpreter. Five of them began as students of the project.</span><span class="lang-de">Professionelle Musikerinnen und Musiker, die Blasinstrumente, Percussion und Musiktheorie unterrichten, im Unterrichtsalltag unterstützt von einem Instrumentenbauer und einem Gebärdensprachdolmetscher. Fünf von ihnen haben als Schüler des Projekts angefangen.</span>
       </p>
     </div>
   </div>
 
-  <ul class="roster reveal">
-    <li><span class="roster-name">Anderson Clayton</span><span class="roster-role"><span class="lang-pt">Percussão</span><span class="lang-en">Percussion</span><span class="lang-de">Percussion</span></span></li>
-    <li><span class="roster-name">Dan Di Oliveiri</span><span class="roster-role"><span class="lang-pt">Trompete</span><span class="lang-en">Trumpet</span><span class="lang-de">Trompete</span></span></li>
-    <li><span class="roster-name">Henri Marzitelli</span><span class="roster-role"><span class="lang-pt">Trombone</span><span class="lang-en">Trombone</span><span class="lang-de">Posaune</span> <span class="ex-aluno-badge"><span class="lang-pt">ex-aluno</span><span class="lang-en">former student</span><span class="lang-de">Ehemaliger Schüler</span></span></span></li>
-    <li><span class="roster-name">Joana Saraiva</span><span class="roster-role"><span class="lang-pt">Saxofone</span><span class="lang-en">Saxophone</span><span class="lang-de">Saxophon</span></span></li>
-    <li><span class="roster-name">Joe Epstein</span><span class="roster-role"><span class="lang-pt">Trompete</span><span class="lang-en">Trumpet</span><span class="lang-de">Trompete</span></span></li>
-    <li><span class="roster-name">Karina Neves</span><span class="roster-role"><span class="lang-pt">Teoria Musical</span><span class="lang-en">Music Theory</span><span class="lang-de">Musiktheorie</span></span></li>
-    <li><span class="roster-name">Mestre Mangueirinha</span><span class="roster-role"><span class="lang-pt">Percussão</span><span class="lang-en">Percussion</span><span class="lang-de">Percussion</span></span></li>
-    <li><span class="roster-name">Marcos Henrique</span><span class="roster-role"><span class="lang-pt">Percussão</span><span class="lang-en">Percussion</span><span class="lang-de">Percussion</span> <span class="ex-aluno-badge"><span class="lang-pt">ex-aluno</span><span class="lang-en">former student</span><span class="lang-de">Ehemaliger Schüler</span></span></span></li>
-    <li><span class="roster-name">Nathan Ferreira</span><span class="roster-role"><span class="lang-pt">Trombone</span><span class="lang-en">Trombone</span><span class="lang-de">Posaune</span> <span class="ex-aluno-badge"><span class="lang-pt">ex-aluno</span><span class="lang-en">former student</span><span class="lang-de">Ehemaliger Schüler</span></span></span></li>
-    <li><span class="roster-name">Pablo Beato</span><span class="roster-role"><span class="lang-pt">Trombone</span><span class="lang-en">Trombone</span><span class="lang-de">Posaune</span></span></li>
-    <li><span class="roster-name">Raffaella Goi</span><span class="roster-role"><span class="lang-pt">Trompete &middot; Regente</span><span class="lang-en">Trumpet &middot; Conductor</span><span class="lang-de">Trompete &middot; Dirigent</span></span></li>
-    <li><span class="roster-name">Shanso Araújo</span><span class="roster-role"><span class="lang-pt">Trombone &middot; Regente</span><span class="lang-en">Trombone &middot; Conductor</span><span class="lang-de">Posaune &middot; Dirigent</span></span></li>
-    <li><span class="roster-name">Tiago Azevedo</span><span class="roster-role"><span class="lang-pt">Percussão</span><span class="lang-en">Percussion</span><span class="lang-de">Percussion</span></span></li>
-    <li><span class="roster-name">Uyrá La Rosa</span><span class="roster-role"><span class="lang-pt">Percussão</span><span class="lang-en">Percussion</span><span class="lang-de">Percussion</span></span></li>
-    <li><span class="roster-name">Vinicio Pereira</span><span class="roster-role"><span class="lang-pt">Percussão</span><span class="lang-en">Percussion</span><span class="lang-de">Percussion</span> <span class="ex-aluno-badge"><span class="lang-pt">ex-aluno</span><span class="lang-en">former student</span><span class="lang-de">Ehemaliger Schüler</span></span></span></li>
-    <li><span class="roster-name">Bernardo Guidolini</span><span class="roster-role"><span class="lang-pt">Luteria</span><span class="lang-en">Instrument Repair</span><span class="lang-de">Instrumentenbau</span></span></li>
-    <li><span class="roster-name">André Sena</span><span class="roster-role"><span class="lang-pt">Intérprete de Libras</span><span class="lang-en">Sign Language Interpreter</span><span class="lang-de">Gebärdensprachdolmetscher</span></span></li>
+  <ul class="team-grid reveal">
+    <li class="team-card">
+      <figure><img src="img/equipe/anderson-clayton.jpg" alt="Retrato de Anderson Clayton" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Anderson Clayton</h3>
+      <span class="team-role"><span class="lang-pt">Percussão</span><span class="lang-en">Percussion</span><span class="lang-de">Percussion</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/henri-marzitelli.jpg" alt="Retrato de Henri Marzitelli" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Henri Marzitelli</h3>
+      <span class="team-role"><span class="lang-pt">Trombone</span><span class="lang-en">Trombone</span><span class="lang-de">Posaune</span></span>
+      <span class="ex-aluno-badge"><span class="lang-pt">ex-aluno</span><span class="lang-en">former student</span><span class="lang-de">Ehemaliger Schüler</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/joana-saraiva.jpg" alt="Retrato de Joana Saraiva" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Joana Saraiva</h3>
+      <span class="team-role"><span class="lang-pt">Saxofone</span><span class="lang-en">Saxophone</span><span class="lang-de">Saxophon</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/joe-epstein.jpg" alt="Retrato de Joe Epstein" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Joe Epstein</h3>
+      <span class="team-role"><span class="lang-pt">Trompete</span><span class="lang-en">Trumpet</span><span class="lang-de">Trompete</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/karina-neves.jpg" alt="Retrato de Karina Neves" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Karina Neves</h3>
+      <span class="team-role"><span class="lang-pt">Teoria Musical</span><span class="lang-en">Music Theory</span><span class="lang-de">Musiktheorie</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/mestre-mangueirinha.jpg" alt="Retrato de Mestre Mangueirinha" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Mestre Mangueirinha</h3>
+      <span class="team-role"><span class="lang-pt">Percussão</span><span class="lang-en">Percussion</span><span class="lang-de">Percussion</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/marcos-henrique.jpg" alt="Retrato de Marcos Henrique" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Marcos Henrique</h3>
+      <span class="team-role"><span class="lang-pt">Percussão</span><span class="lang-en">Percussion</span><span class="lang-de">Percussion</span></span>
+      <span class="ex-aluno-badge"><span class="lang-pt">ex-aluno</span><span class="lang-en">former student</span><span class="lang-de">Ehemaliger Schüler</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/nathan-ferreira.jpg" alt="Retrato de Nathan Ferreira" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Nathan Ferreira</h3>
+      <span class="team-role"><span class="lang-pt">Trombone</span><span class="lang-en">Trombone</span><span class="lang-de">Posaune</span></span>
+      <span class="ex-aluno-badge"><span class="lang-pt">ex-aluno</span><span class="lang-en">former student</span><span class="lang-de">Ehemaliger Schüler</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/pablo-beato.jpg" alt="Retrato de Pablo Beato" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Pablo Beato</h3>
+      <span class="team-role"><span class="lang-pt">Trombone</span><span class="lang-en">Trombone</span><span class="lang-de">Posaune</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/rafael-teixeira.jpg" alt="Retrato de Rafael Teixeira" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Rafael Teixeira</h3>
+      <span class="team-role"><span class="lang-pt">Trompete</span><span class="lang-en">Trumpet</span><span class="lang-de">Trompete</span></span>
+      <span class="ex-aluno-badge"><span class="lang-pt">ex-aluno</span><span class="lang-en">former student</span><span class="lang-de">Ehemaliger Schüler</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/raffaella-goi.jpg" alt="Retrato de Raffaella Goi" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Raffaella Goi</h3>
+      <span class="team-role"><span class="lang-pt">Trompete &middot; Regente</span><span class="lang-en">Trumpet &middot; Conductor</span><span class="lang-de">Trompete &middot; Dirigentin</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/shanso-araujo.jpg" alt="Retrato de Shanso Araújo" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Shanso Araújo</h3>
+      <span class="team-role"><span class="lang-pt">Trombone &middot; Regente</span><span class="lang-en">Trombone &middot; Conductor</span><span class="lang-de">Posaune &middot; Dirigent</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/tiago-azevedo.jpg" alt="Retrato de Tiago Azevedo" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Tiago Azevedo</h3>
+      <span class="team-role"><span class="lang-pt">Percussão</span><span class="lang-en">Percussion</span><span class="lang-de">Percussion</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/uyra-la-rosa.jpg" alt="Retrato de Uyrá La Rosa" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Uyrá La Rosa</h3>
+      <span class="team-role"><span class="lang-pt">Percussão</span><span class="lang-en">Percussion</span><span class="lang-de">Percussion</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/vinicio-pereira.jpg" alt="Retrato de Vinicio Pereira" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Vinicio Pereira</h3>
+      <span class="team-role"><span class="lang-pt">Tuba</span><span class="lang-en">Tuba</span><span class="lang-de">Tuba</span></span>
+      <span class="ex-aluno-badge"><span class="lang-pt">ex-aluno</span><span class="lang-en">former student</span><span class="lang-de">Ehemaliger Schüler</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/bernardo-guidolini.jpg" alt="Retrato de Bernardo Guidolini" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Bernardo Guidolini</h3>
+      <span class="team-role"><span class="lang-pt">Luteria</span><span class="lang-en">Instrument Repair</span><span class="lang-de">Instrumentenbau</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/andre-sena.jpg" alt="Retrato de André Sena" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>André Sena</h3>
+      <span class="team-role"><span class="lang-pt">Intérprete de Libras</span><span class="lang-en">Sign Language Interpreter</span><span class="lang-de">Gebärdensprach&shy;dolmetscher</span></span>
+    </li>
   </ul>
 </section>
 
@@ -285,12 +400,29 @@
     </div>
   </div>
 
-  <ul class="roster reveal">
-    <li><span class="roster-name">Raíssa Celina</span><span class="roster-role"><span class="lang-pt">Coordenadora Financeira e Administrativa</span><span class="lang-en">Finance and Administration Coordinator</span><span class="lang-de">Finanz- und Verwaltungskoordinatorin</span></span></li>
-    <li><span class="roster-name">Iris Nascimento</span><span class="roster-role"><span class="lang-pt">Secretária Geral</span><span class="lang-en">General Secretary</span><span class="lang-de">Generalsekretärin</span></span></li>
-    <li><span class="roster-name">Lilian Diniz</span><span class="roster-role"><span class="lang-pt">Assistente Social</span><span class="lang-en">Social Worker</span><span class="lang-de">Sozialarbeiterin</span></span></li>
-    <li><span class="roster-name">Welington Santos</span><span class="roster-role"><span class="lang-pt">Assistente de Produção e Logística</span><span class="lang-en">Production and Logistics Assistant</span><span class="lang-de">Produktions- und Logistikassistent</span></span></li>
+  <ul class="team-grid reveal">
+    <li class="team-card">
+      <figure><img src="img/equipe/raissa-celina.jpg" alt="Retrato de Raíssa Celina" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Raíssa Celina</h3>
+      <span class="team-role"><span class="lang-pt">Coordenadora Financeira e Administrativa</span><span class="lang-en">Finance and Administration Coordinator</span><span class="lang-de">Finanz- und Verwaltungs&shy;koordinatorin</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/iris-nascimento.jpg" alt="Retrato de Iris Nascimento" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Iris Nascimento</h3>
+      <span class="team-role"><span class="lang-pt">Secretária Geral</span><span class="lang-en">General Secretary</span><span class="lang-de">Generalsekretärin</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/lilian-diniz.jpg" alt="Retrato de Lilian Diniz" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Lilian Diniz</h3>
+      <span class="team-role"><span class="lang-pt">Assistente Social</span><span class="lang-en">Social Worker</span><span class="lang-de">Sozialarbeiterin</span></span>
+    </li>
+    <li class="team-card">
+      <figure><img src="img/equipe/welington-santos.jpg" alt="Retrato de Welington Santos" loading="lazy" decoding="async" width="640" height="640"></figure>
+      <h3>Welington Santos</h3>
+      <span class="team-role"><span class="lang-pt">Assistente de Produção e Logística</span><span class="lang-en">Production and Logistics Assistant</span><span class="lang-de">Produktions- und Logistik&shy;assistent</span></span>
+    </li>
   </ul>
+  <p class="portrait-credit"><span class="lang-pt">Retratos: Felipe Bezerra</span><span class="lang-en">Portraits: Felipe Bezerra</span><span class="lang-de">Porträts: Felipe Bezerra</span></p>
 </section>
 
 <!-- ===================== 04 CONSELHO DELIBERATIVO ===================== -->
